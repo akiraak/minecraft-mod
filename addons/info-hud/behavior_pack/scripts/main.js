@@ -81,12 +81,13 @@ function getOreState(player, tick) {
  * @returns {string}
  */
 function buildHudText(player, timeOfDay, ores) {
-  const lines = [formatHud(timeOfDay, player.location)];
+  const yaw = player.getRotation().y;
+  const lines = [formatHud(timeOfDay, player.location, yaw)];
   if (ores.searchError) {
     lines.push(ores.searchError);
   } else {
     ORES.forEach((ore, index) => {
-      lines.push(formatOreLine(ore.label, ores.positions[index], player.location));
+      lines.push(formatOreLine(ore.label, ores.positions[index], player.location, yaw));
     });
   }
   return lines.join("\n");
