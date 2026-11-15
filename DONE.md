@@ -2,6 +2,13 @@
 
 完了したタスクを、完了日（`YYYY-MM-DD`）を付けて記録する。
 
+## 2026-11-15
+
+- [x] 鉱石がキャラのどちら側にあるかを Info HUD に出す（0.4.0 / 0.4.1） [plan](docs/plans/archive/ore-direction.md)
+  - [x] Step 1: 前後左右上下と、向いている方角の表示を作る
+  - [x] Step 2: ゲームで向きが合っているかを確かめる
+    利用者が「鉱物右の数値は問題ない」と報告。1 行目の Facing は意味が伝わらず、0.4.1 で消した
+
 ## 2026-11-14
 
 - [x] 近くの鉱石の位置を Info HUD に数値で出す [plan](docs/plans/archive/ore-finder.md)

@@ -17,28 +17,14 @@ export function formatTime(timeOfDay) {
 /**
  * @param {number} timeOfDay world.getTimeOfDay() の値
  * @param {{x: number, y: number, z: number}} location プレイヤーの位置（足元）
- * @param {number} yaw player.getRotation().y（度）
- * @returns {string} 例: "06:00  123, 64, -45  Facing E (+X)"（時刻、X, Y, Z、向いている方角）
+ * @returns {string} 例: "06:00  123, 64, -45"（時刻、空白 2 つ、X, Y, Z の順）
  */
-export function formatHud(timeOfDay, location, yaw) {
+export function formatHud(timeOfDay, location) {
   // ゲームの座標表示と同じく、小数は切り捨てる（負の値は小さいほうへ）。
   const x = Math.floor(location.x);
   const y = Math.floor(location.y);
   const z = Math.floor(location.z);
-  return `${formatTime(timeOfDay)}  ${x}, ${y}, ${z}  Facing ${formatFacing(yaw)}`;
-}
-
-// 統合版のヨー（度）: 0 = 南（+Z）、90 = 西（-X）、180 = 北（-Z）、-90 = 東（+X）。
-// 0 度から 90 度ずつ回った順に並べる。
-const FACINGS = ["S (+Z)", "W (-X)", "N (-Z)", "E (+X)"];
-
-/**
- * @param {number} yaw player.getRotation().y（度。-180 から 180）
- * @returns {string} 例: "E (+X)"
- */
-export function formatFacing(yaw) {
-  const index = ((Math.round(yaw / 90) % 4) + 4) % 4;
-  return FACINGS[index];
+  return `${formatTime(timeOfDay)}  ${x}, ${y}, ${z}`;
 }
 
 /**
@@ -51,6 +37,7 @@ export function formatFacing(yaw) {
  * @returns {string} 例: "front 8  left 5  down 3"。0 の向きは出さない
  */
 export function formatRelative(dx, dy, dz, yaw) {
+  // 統合版のヨー（度）: 0 = 南（+Z）、90 = 西（-X）、180 = 北（-Z）、-90 = 東（+X）。
   const rad = (yaw * Math.PI) / 180;
   // 前の向き。ヨー 0 で (0, +1)（南）、90 で (-1, 0)（西）。
   const fx = -Math.sin(rad);

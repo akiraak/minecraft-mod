@@ -82,7 +82,7 @@ function getOreState(player, tick) {
  */
 function buildHudText(player, timeOfDay, ores) {
   const yaw = player.getRotation().y;
-  const lines = [formatHud(timeOfDay, player.location, yaw)];
+  const lines = [formatHud(timeOfDay, player.location)];
   if (ores.searchError) {
     lines.push(ores.searchError);
   } else {
