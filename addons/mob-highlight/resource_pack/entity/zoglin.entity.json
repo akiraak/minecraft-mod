@@ -1,0 +1,66 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:zoglin",
+      "materials": {
+        "default": "zoglin",
+        "mobhl_glow": "charged_creeper",
+        "mobhl_outline": "mobhl_outline",
+        "mobhl_xray": "mobhl_xray"
+      },
+      "textures": {
+        "default": "textures/entity/zoglin/zoglin",
+        "baby": "textures/entity/zoglin/zoglin_baby",
+        "mobhl_glow": "textures/mobhl/green",
+        "mobhl_outline": "textures/mobhl/yellow",
+        "mobhl_xray": "textures/mobhl/red"
+      },
+      "geometry": {
+        "default": "geometry.hoglin",
+        "baby": "geometry.hoglin.baby",
+        "mobhl_shell": "geometry.mobhl.zoglin",
+        "mobhl_shell_baby": "geometry.mobhl.zoglin.baby"
+      },
+      "spawn_egg": {
+        "texture": "spawn_egg_zoglin"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.tcos_right_side = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+          "variable.tcos_left_side = -variable.tcos_right_side;",
+          "variable.attack_head_rot =  Math.sin(variable.attack_time * 180.0) * -37.3;"
+        ],
+        "animate": [
+          "walk",
+          "look_at_target",
+          {
+            "attack": "variable.has_target && variable.attack_time >= 0.0"
+          }
+        ],
+        "scale": "query.is_baby ? 2.0 : 1.0",
+        "initialize": [
+          "variable.mobhl_style = math.random_integer(0, 2);"
+        ]
+      },
+      "animations": {
+        "walk": "animation.hoglin.walk",
+        "look_at_target": "animation.hoglin.look_at_target",
+        "attack": "animation.hoglin.attack",
+        "hoglin_baby_scaling": "animation.hoglin.baby_scaling"
+      },
+      "render_controllers": [
+        "controller.render.zoglin.v2",
+        {
+          "controller.render.mobhl_glow_baby": "variable.mobhl_style == 0 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_outline_baby": "variable.mobhl_style == 1 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_xray_baby": "variable.mobhl_style == 2 && query.distance_from_camera < 16"
+        }
+      ]
+    }
+  }
+}

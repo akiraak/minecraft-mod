@@ -1,0 +1,12 @@
+{
+  "materials": {
+    "version": "1.0.0",
+    "mobhl_outline:entity_emissive_alpha": {
+      "+states": ["InvertCulling"]
+    },
+    "mobhl_xray:entity_alphablend": {
+      "+defines": ["USE_EMISSIVE"],
+      "+states": ["DisableDepthTest", "DisableDepthWrite"]
+    }
+  }
+}

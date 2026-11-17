@@ -36,6 +36,7 @@ minecraft-mod（リポジトリ: `git@github.com:akiraak/minecraft-mod.git`）�
 - Realm に入っているパックを更新するときは、`manifest.json` の版を上げてから配置する。同じ版のままだと、Realm 側の古い中身と区別がつかない
 - パックの名前（`manifest.json` の `header.name`）の末尾に版を書く（例: `Info HUD 0.4.1`、`Info HUD Resources 0.4.1`）。画面の一覧でどの版か分かるようにするため（2026-11-15、利用者の希望）。版を上げるときは、`header.version` と一緒に名前の版も直す
 - Realm へパックを上げると、ゲームが開発用フォルダに `<名前>.zip` を作る（`game-clock.zip`、`info-hud.zip` が残っていた）。中身は上げた時点の版で、いつ何を Realm に上げたかの手がかりになる。古い版が一覧に出るおそれがある。Claude が作ったファイルではないので、消すのは利用者に言われたときだけ（`game-clock.zip` は利用者の指示で消した。0.2.0 の `info-hud.zip` は、Claude が断りなく消そうとして止められた）
+- 2026-11-16: モンスターの強調表示の試し `mob-highlight`（`addons/mob-highlight/`、リソースパックだけ）を作った。モンスターごとに光る殻（緑）・輪郭線（黄）・壁越し（赤）のどれかをランダムで付け、利用者が選ぶ。中身は `generate.mjs` で Mojang の `bedrock-samples` から作る。ローカルで試すためのもので、Realm には入れない。経緯は `docs/plans/mob-highlight.md`
 - 次に作るものは決まっていない。候補の一覧は `docs/mod-ideas.md`。下の構成と手順は実験用に仮に置いたもので、利用者と相談して変えてよい
 
 ## 対象の版（2026-11-14 に確認）
@@ -48,7 +49,7 @@ minecraft-mod（リポジトリ: `git@github.com:akiraak/minecraft-mod.git`）�
 
 - `addons/<名前>/behavior_pack/`: ビヘイビアパック。リソースパックが要るときは隣に `resource_pack/` を置く
 - スクリプトはビルドなしの JavaScript。ゲームの API に依存しない処理は別ファイルに分け、Node で試せるようにする
-- `tools/deploy.sh <名前>`: 安定版の `development_behavior_packs/<名前>/` と、リソースパックがあれば `development_resource_packs/<名前>/` へコピーする。既存のパックとワールドは書き換えない
+- `tools/deploy.sh <名前>`: 安定版の、ビヘイビアパックがあれば `development_behavior_packs/<名前>/` へ、リソースパックがあれば `development_resource_packs/<名前>/` へコピーする。リソースパックだけのアドオンも置ける。既存のパックとワールドは書き換えない
 - `tools/pack.sh <名前>`: 配布用の `dist/<名前>.mcpack`（リソースパックもあれば `.mcaddon`）を作る。`dist/` は git 管理外
 - JSON UI で分かったこと（2026-11-14、統合版 1.26.63 でゲームを動かして確認。詳しくは `docs/plans/info-hud.md`）
   - スクリプトから HUD へ文字を渡すには、タイトル（`setTitle`）で送って `#hud_title_text_string` を読む。`binding_type` が `global` のバインディングで読め、`view` のバインディングの式を通して `#text` に入れられる

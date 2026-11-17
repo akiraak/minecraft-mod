@@ -1,0 +1,119 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:bogged",
+      "materials": {
+        "default": "bogged",
+        "overlay": "bogged_clothes",
+        "mobhl_glow": "charged_creeper",
+        "mobhl_outline": "mobhl_outline",
+        "mobhl_xray": "mobhl_xray"
+      },
+      "textures": {
+        "default": "textures/entity/skeleton/bogged",
+        "overlay": "textures/entity/skeleton/bogged_clothes",
+        "mobhl_glow": "textures/mobhl/green",
+        "mobhl_outline": "textures/mobhl/yellow",
+        "mobhl_xray": "textures/mobhl/red"
+      },
+      "geometry": {
+        "default": "geometry.skeleton.bogged",
+        "overlay": "geometry.bogged.armor",
+        "mobhl_shell": "geometry.mobhl.bogged"
+      },
+      "spawn_egg": {
+        "texture": "spawn_egg_bogged"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+          "variable.riding_y_offset_with_respect_to_player =  0.5;",
+          "variable.riding_y_offset_on_vehicle_where_other_entites_can_stand = query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat') ? -3.0 : 0.0;",
+          "variable.riding_y_offset = variable.riding_y_offset_with_respect_to_player + variable.riding_y_offset_on_vehicle_where_other_entites_can_stand;"
+        ],
+        "initialize": [
+          "variable.mobhl_style = math.random_integer(0, 2);"
+        ]
+      },
+      "animations": {
+        "look_at_target_default": "animation.humanoid.look_at_target.default",
+        "look_at_target_gliding": "animation.humanoid.look_at_target.gliding",
+        "look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
+        "move": "animation.humanoid.move",
+        "riding.arms": "animation.humanoid.riding.arms",
+        "riding.legs": "animation.humanoid.riding.legs",
+        "holding": "animation.humanoid.holding",
+        "brandish_spear": "animation.humanoid.brandish_spear",
+        "charging": "animation.humanoid.charging",
+        "attack.rotations": "animation.humanoid.attack.rotations",
+        "sneaking": "animation.humanoid.sneaking",
+        "bob": "animation.humanoid.bob",
+        "damage_nearby_mobs": "animation.humanoid.damage_nearby_mobs",
+        "bow_and_arrow": "animation.humanoid.bow_and_arrow",
+        "swimming": "animation.zombie.swimming",
+        "use_item_progress": "animation.humanoid.use_item_progress",
+        "skeleton_attack": "animation.skeleton.attack",
+        "riding.body": "animation.humanoid.riding.body"
+      },
+      "animation_controllers": [
+        {
+          "look_at_target": "controller.animation.humanoid.look_at_target"
+        },
+        {
+          "move": "controller.animation.humanoid.move"
+        },
+        {
+          "riding": "controller.animation.humanoid.riding"
+        },
+        {
+          "holding": "controller.animation.humanoid.holding"
+        },
+        {
+          "brandish_spear": "controller.animation.humanoid.brandish_spear"
+        },
+        {
+          "charging": "controller.animation.humanoid.charging"
+        },
+        {
+          "attack": "controller.animation.humanoid.attack"
+        },
+        {
+          "sneaking": "controller.animation.humanoid.sneaking"
+        },
+        {
+          "bob": "controller.animation.humanoid.bob"
+        },
+        {
+          "damage_nearby_mobs": "controller.animation.humanoid.damage_nearby_mobs"
+        },
+        {
+          "bow_and_arrow": "controller.animation.humanoid.bow_and_arrow"
+        },
+        {
+          "swimming": "controller.animation.zombie.swimming"
+        },
+        {
+          "use_item_progress": "controller.animation.humanoid.use_item_progress"
+        },
+        {
+          "skeleton_attack": "controller.animation.skeleton.attack"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.bogged_clothes",
+        "controller.render.bogged",
+        {
+          "controller.render.mobhl_glow": "variable.mobhl_style == 0 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_outline": "variable.mobhl_style == 1 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_xray": "variable.mobhl_style == 2 && query.distance_from_camera < 16"
+        }
+      ],
+      "enable_attachables": true
+    }
+  }
+}

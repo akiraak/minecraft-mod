@@ -1,0 +1,82 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:creeper",
+      "min_engine_version": "1.8.0",
+      "materials": {
+        "default": "creeper",
+        "charged": "charged_creeper",
+        "mobhl_glow": "charged_creeper",
+        "mobhl_outline": "mobhl_outline",
+        "mobhl_xray": "mobhl_xray"
+      },
+      "textures": {
+        "default": "textures/entity/creeper/creeper",
+        "charged": "textures/entity/creeper/creeper_armor",
+        "mobhl_glow": "textures/mobhl/green",
+        "mobhl_outline": "textures/mobhl/yellow",
+        "mobhl_xray": "textures/mobhl/red"
+      },
+      "geometry": {
+        "default": "geometry.creeper.v1.8",
+        "charged": "geometry.creeper.charged.v1.8",
+        "mobhl_shell": "geometry.mobhl.creeper"
+      },
+      "spawn_egg": {
+        "texture": "spawn_egg_creeper"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.wobble = Math.sin(query.swell_amount * 5730) * query.swell_amount * 0.01 + 1.0;",
+          "variable.swelling_scale1 = (Math.pow(Math.clamp(query.swell_amount, 0.0, 1.0), 4.0) * 0.4 + 1.0) * variable.wobble;",
+          "variable.swelling_scale2 = (Math.pow(Math.clamp(query.swell_amount, 0.0, 1.0), 4.0) * 0.1 + 1.0) / variable.wobble;",
+          "variable.leg_rot = Math.cos(query.modified_distance_moved * 38.17326) * 80.22 * query.modified_move_speed;",
+          "variable.flash = Math.mod(Math.Round(query.swell_amount * 10.0), 2.0);"
+        ],
+        "animate": [
+          "creeper_head_controller",
+          "creeper_legs_controller",
+          "creeper_swelling_controller"
+        ],
+        "initialize": [
+          "variable.mobhl_style = math.random_integer(0, 2);"
+        ]
+      },
+      "animations": {
+        "creeper_head": "animation.common.look_at_target",
+        "creeper_legs": "animation.creeper.legs",
+        "creeper_swelling": "animation.creeper.swelling",
+        "creeper_head_controller": "controller.animation.creeper.head",
+        "creeper_legs_controller": "controller.animation.creeper.legs",
+        "creeper_swelling_controller": "controller.animation.creeper.swelling"
+      },
+      "animation_controllers": [
+        {
+          "creeper_head": "controller.animation.creeper.head"
+        },
+        {
+          "creeper_legs": "controller.animation.creeper.legs"
+        },
+        {
+          "creeper_swelling": "controller.animation.creeper.swelling"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.creeper",
+        {
+          "controller.render.creeper_armor": "query.is_powered"
+        },
+        {
+          "controller.render.mobhl_glow": "variable.mobhl_style == 0 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_outline": "variable.mobhl_style == 1 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_xray": "variable.mobhl_style == 2 && query.distance_from_camera < 16"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:blaze",
+      "min_engine_version": "1.8.0",
+      "materials": {
+        "body": "blaze_body",
+        "head": "blaze_head",
+        "mobhl_glow": "charged_creeper",
+        "mobhl_outline": "mobhl_outline",
+        "mobhl_xray": "mobhl_xray"
+      },
+      "textures": {
+        "default": "textures/entity/blaze",
+        "mobhl_glow": "textures/mobhl/green",
+        "mobhl_outline": "textures/mobhl/yellow",
+        "mobhl_xray": "textures/mobhl/red"
+      },
+      "geometry": {
+        "default": "geometry.blaze",
+        "mobhl_shell": "geometry.mobhl.blaze"
+      },
+      "animations": {
+        "look_at_target": "animation.common.look_at_target",
+        "move": "animation.blaze.move"
+      },
+      "particle_effects": {
+        "charged_flames": "minecraft:mobflame_emitter"
+      },
+      "animation_controllers": [
+        {
+          "move": "controller.animation.blaze.move"
+        },
+        {
+          "flame": "controller.animation.blaze.flame"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.blaze",
+        {
+          "controller.render.mobhl_glow": "variable.mobhl_style == 0 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_outline": "variable.mobhl_style == 1 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_xray": "variable.mobhl_style == 2 && query.distance_from_camera < 16"
+        }
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_blaze"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.mobhl_style = math.random_integer(0, 2);"
+        ]
+      }
+    }
+  }
+}

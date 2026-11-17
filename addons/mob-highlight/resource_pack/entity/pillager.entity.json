@@ -1,0 +1,79 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:pillager",
+      "materials": {
+        "default": "pillager",
+        "mobhl_glow": "charged_creeper",
+        "mobhl_outline": "mobhl_outline",
+        "mobhl_xray": "mobhl_xray"
+      },
+      "textures": {
+        "default": "textures/entity/pillager",
+        "mobhl_glow": "textures/mobhl/green",
+        "mobhl_outline": "textures/mobhl/yellow",
+        "mobhl_xray": "textures/mobhl/red"
+      },
+      "geometry": {
+        "default": "geometry.pillager",
+        "mobhl_shell": "geometry.mobhl.pillager"
+      },
+      "spawn_egg": {
+        "texture": "spawn_egg_pillager"
+      },
+      "scripts": {
+        "pre_animation": [
+          "variable.tcos0 = (Math.cos(query.modified_distance_moved * 38.17) * query.modified_move_speed / variable.gliding_speed_value) * 57.3;",
+          "variable.riding_y_offset_with_respect_to_player = 1.25;",
+          "variable.riding_y_offset_on_vehicle_where_other_entites_can_stand = query.is_riding_any_entity_of_type('minecraft:minecart', 'minecraft:boat', 'minecraft:chest_boat') ? -3.0 : 0.0;",
+          "variable.riding_y_offset = variable.riding_y_offset_with_respect_to_player + variable.riding_y_offset_on_vehicle_where_other_entites_can_stand;"
+        ],
+        "animate": [
+          "pillager_root_controller"
+        ],
+        "initialize": [
+          "variable.mobhl_style = math.random_integer(0, 2);"
+        ]
+      },
+      "animations": {
+        "humanoid_base_pose": "animation.humanoid.base_pose",
+        "look_at_target_default": "animation.humanoid.look_at_target.default",
+        "look_at_target_gliding": "animation.humanoid.look_at_target.gliding",
+        "look_at_target_swimming": "animation.humanoid.look_at_target.swimming",
+        "move": "animation.humanoid.move",
+        "riding.arms": "animation.humanoid.riding.arms",
+        "riding.legs": "animation.humanoid.riding.legs",
+        "holding": "animation.humanoid.holding",
+        "attack.rotations": "animation.humanoid.attack.rotations",
+        "bob": "animation.humanoid.bob",
+        "crossbow_hold": "animation.pillager.crossbow.hold",
+        "crossbow_charge": "animation.pillager.crossbow.charge",
+        "celebrating": "animation.humanoid.celebrating",
+        "controller_humanoid_base_pose": "controller.animation.humanoid.base_pose",
+        "controller_look_at_target": "controller.animation.humanoid.look_at_target",
+        "controller_move": "controller.animation.humanoid.move",
+        "controller_riding": "controller.animation.humanoid.riding",
+        "controller_attack": "controller.animation.humanoid.attack",
+        "controller_bob": "controller.animation.humanoid.bob",
+        "controller_pillager_attack": "controller.animation.pillager.attack",
+        "pillager_root_controller": "controller.animation.pillager.root",
+        "riding.body": "animation.humanoid.riding.body"
+      },
+      "render_controllers": [
+        "controller.render.pillager",
+        {
+          "controller.render.mobhl_glow": "variable.mobhl_style == 0 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_outline": "variable.mobhl_style == 1 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_xray": "variable.mobhl_style == 2 && query.distance_from_camera < 16"
+        }
+      ],
+      "enable_attachables": true,
+      "hide_armor": true
+    }
+  }
+}

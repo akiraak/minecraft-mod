@@ -1,0 +1,17 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mob Highlight Test 0.1.0",
+    "description": "モンスターの強調表示の試し。緑 = 光る殻、黄 = 輪郭線、赤 = 壁越し",
+    "uuid": "01ddcc17-30de-430a-bb03-43e4302987f7",
+    "version": [0, 1, 0],
+    "min_engine_version": [1, 26, 60]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f064be64-0f64-496b-9ef0-0700707afced",
+      "version": [0, 1, 0]
+    }
+  ]
+}

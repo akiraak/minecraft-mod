@@ -1,0 +1,71 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.mobhl_glow": {
+      "geometry": "Geometry.mobhl_shell",
+      "materials": [
+        {
+          "*": "Material.mobhl_glow"
+        }
+      ],
+      "textures": [
+        "Texture.mobhl_glow"
+      ]
+    },
+    "controller.render.mobhl_glow_baby": {
+      "geometry": "query.is_baby ? Geometry.mobhl_shell_baby : Geometry.mobhl_shell",
+      "materials": [
+        {
+          "*": "Material.mobhl_glow"
+        }
+      ],
+      "textures": [
+        "Texture.mobhl_glow"
+      ]
+    },
+    "controller.render.mobhl_outline": {
+      "geometry": "Geometry.mobhl_shell",
+      "materials": [
+        {
+          "*": "Material.mobhl_outline"
+        }
+      ],
+      "textures": [
+        "Texture.mobhl_outline"
+      ]
+    },
+    "controller.render.mobhl_outline_baby": {
+      "geometry": "query.is_baby ? Geometry.mobhl_shell_baby : Geometry.mobhl_shell",
+      "materials": [
+        {
+          "*": "Material.mobhl_outline"
+        }
+      ],
+      "textures": [
+        "Texture.mobhl_outline"
+      ]
+    },
+    "controller.render.mobhl_xray": {
+      "geometry": "Geometry.mobhl_shell",
+      "materials": [
+        {
+          "*": "Material.mobhl_xray"
+        }
+      ],
+      "textures": [
+        "Texture.mobhl_xray"
+      ]
+    },
+    "controller.render.mobhl_xray_baby": {
+      "geometry": "query.is_baby ? Geometry.mobhl_shell_baby : Geometry.mobhl_shell",
+      "materials": [
+        {
+          "*": "Material.mobhl_xray"
+        }
+      ],
+      "textures": [
+        "Texture.mobhl_xray"
+      ]
+    }
+  }
+}

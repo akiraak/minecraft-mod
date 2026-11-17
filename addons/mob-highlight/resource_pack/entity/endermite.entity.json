@@ -1,0 +1,52 @@
+{
+  "format_version": "1.8.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "minecraft:endermite",
+      "materials": {
+        "default": "endermite",
+        "mobhl_glow": "charged_creeper",
+        "mobhl_outline": "mobhl_outline",
+        "mobhl_xray": "mobhl_xray"
+      },
+      "textures": {
+        "default": "textures/entity/endermite",
+        "mobhl_glow": "textures/mobhl/green",
+        "mobhl_outline": "textures/mobhl/yellow",
+        "mobhl_xray": "textures/mobhl/red"
+      },
+      "geometry": {
+        "default": "geometry.endermite",
+        "mobhl_shell": "geometry.mobhl.endermite"
+      },
+      "animations": {
+        "move": "animation.endermite.move"
+      },
+      "animation_controllers": [
+        {
+          "move": "controller.animation.endermite.move"
+        }
+      ],
+      "render_controllers": [
+        "controller.render.endermite",
+        {
+          "controller.render.mobhl_glow": "variable.mobhl_style == 0 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_outline": "variable.mobhl_style == 1 && query.distance_from_camera < 16"
+        },
+        {
+          "controller.render.mobhl_xray": "variable.mobhl_style == 2 && query.distance_from_camera < 16"
+        }
+      ],
+      "spawn_egg": {
+        "texture": "spawn_egg_endermite"
+      },
+      "scripts": {
+        "initialize": [
+          "variable.mobhl_style = math.random_integer(0, 2);"
+        ]
+      }
+    }
+  }
+}

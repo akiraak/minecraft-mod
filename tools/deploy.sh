@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # アドオンのパックを、統合版（安定版）の開発用フォルダへコピーする。
-# ビヘイビアパックは development_behavior_packs/ へ、リソースパックがあれば
+# ビヘイビアパックがあれば development_behavior_packs/ へ、リソースパックがあれば
 # development_resource_packs/ へ置く。
 # 使い方: tools/deploy.sh <アドオン名>   例: tools/deploy.sh info-hud
 # 置き場所を変えるときは COM_MOJANG に com.mojang のパスを入れて実行する。
@@ -10,8 +10,10 @@ addon="${1:?アドオン名を指定してください（例: info-hud）}"
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 addon_dir="$repo_root/addons/$addon"
 
-if [[ ! -f "$addon_dir/behavior_pack/manifest.json" ]]; then
-  echo "manifest.json が見つかりません: $addon_dir/behavior_pack" >&2
+# ビヘイビアパックとリソースパックの、少なくともどちらか一方があればよい
+# （mob-highlight はリソースパックだけ）。
+if [[ ! -f "$addon_dir/behavior_pack/manifest.json" && ! -f "$addon_dir/resource_pack/manifest.json" ]]; then
+  echo "manifest.json が見つかりません: $addon_dir/behavior_pack、$addon_dir/resource_pack" >&2
   exit 1
 fi
 
